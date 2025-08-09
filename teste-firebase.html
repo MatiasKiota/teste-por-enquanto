@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pedido Simples Firebase</title>
+</head>
+<body>
+
+<button id="salvarPedido">Salvar Pedido no Firebase</button>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+  import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+  // Config Firebase (substitua pelo seu)
+  const firebaseConfig = {
+    apiKey: "AIzaSyCvyGMT3uJzS0cJuFW9mySJ3KKYuYbfKtY",
+    authDomain: "delicias-da-mamis.firebaseapp.com",
+    projectId: "delicias-da-mamis",
+    storageBucket: "delicias-da-mamis.firebasestorage.app",
+    messagingSenderId: "725794107781",
+    appId: "1:725794107781:web:dfc52eb7f02bb7de2354ec",
+    measurementId: "G-F0RR4XTBHS"
+  };
+
+  // Inicializa Firebase
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // Função para salvar um pedido
+  async function salvarPedidoSimples() {
+    try {
+      const docRef = await addDoc(collection(db, "pedidos"), {
+        nome: "Cliente Teste",
+        telefone: "11999999999",
+        itens: "2x Brigadeiro, 1x Beijinho",
+        total: 45.00,
+        data: new Date().toISOString()
+      });
+      alert('Pedido salvo com ID: ' + docRef.id);
+    } catch (e) {
+      alert('Erro ao salvar pedido: ' + e.message);
+      console.error(e);
+    }
+  }
+
+  // Botão que chama a função
+  document.getElementById('salvarPedido').addEventListener('click', salvarPedidoSimples);
+</script>
+
+</body>
+</html>

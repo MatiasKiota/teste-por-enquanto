@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=0.7">
+  <title>Resumo do Pedido - Pagamento via Pix</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styleconfirmacao.css" />
+</head>
+<body>
+<style>body {
+  margin: 0;
+  padding: 0;
+  background: url('https://img.freepik.com/fotos-gratis/fundo-violeta-textura-aquarela_1083-172.jpg') no-repeat center center fixed;
+  background-size: cover;
+  font-family: 'Quicksand', sans-serif;
+  color: #4c004c;
+}
+
+.container {
+  background-color: rgba(255, 255, 255, 0.95);
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  animation: aparecer 0.5s ease-in-out;
+}
+
+h2 {
+  text-align: center;
+  color: #8e44ad;
+  margin-bottom: 25px;
+}
+
+h3 {
+  color: #a940a9;
+  margin-top: 25px;
+  border-bottom: 1px solid #f3c8f3;
+  padding-bottom: 5px;
+}
+
+p {
+  font-size: 16px;
+  margin: 6px 0;
+}
+
+button.btn-confirmar {
+  background-color: #25d366;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 30px;
+  margin-top: 25px;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  margin-left: auto;
+  margin-right: auto;
+  transition: 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+button.btn-confirmar:hover {
+  background-color: #128c7e;
+}
+
+button.voltar {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  background: none;
+  border: none;
+  font-size: 30px;
+  font-weight: bold;
+  color: #fff0f5;
+  cursor: pointer;
+  z-index: 1000;
+  animation: brilhoSeta 1.5s infinite alternate;
+  text-shadow: 0 0 10px #ff87c2, 0 0 18px #ff69b4, 0 0 25px #ffaadd;
+  transition: transform 0.3s ease;
+}
+
+@keyframes brilhoSeta {
+  from {
+    transform: scale(1);
+    text-shadow: 0 0 10px #ff87c2, 0 0 18px #ff69b4;
+  }
+  to {
+    transform: scale(1.15);
+    text-shadow: 0 0 16px #ffaadd, 0 0 24px #ff69b4;
+  }
+}
+
+/* ✨ Popup de agradecimento */
+.popup-confirmacao {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255, 240, 255, 0.95);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  animation: aparecer 1s ease-in-out;
+}
+
+.popup-confirmacao.ativo {
+  display: flex;
+}
+
+.popup-conteudo {
+  text-align: center;
+  background: #fff0fa;
+  border: 4px dashed #ff99cc;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px #ff99cc, 0 0 40px #ff66b2;
+  animation: brilhoPopup 2s infinite alternate;
+}
+
+.popup-conteudo img {
+  width: 200px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+.popup-conteudo h3 {
+  font-size: 26px;
+  color: #b10085;
+  margin: 10px 0;
+}
+
+.popup-conteudo p {
+  font-size: 18px;
+  color: #6e006e;
+}
+
+@keyframes brilhoPopup {
+  from {
+    box-shadow: 0 0 10px #ffb6d9, 0 0 20px #ff99cc;
+  }
+  to {
+    box-shadow: 0 0 30px #ff99cc, 0 0 60px #ff66b2;
+  }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+
+.fechar-popup {
+  position: absolute;
+  top: 185px;
+  right: 540px;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  color: #b10085;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  font-weight: bold;
+  user-select: none;
+  z-index: 10000;
+  filter: drop-shadow(0 0 3px #ff99cc);
+}
+
+.fechar-popup:hover {
+  color: #ff66b2;
+  filter: drop-shadow(0 0 8px #ff66b2);
+  transform: scale(1.2);
+}
+
+.botao-voltar-inicio {
+  margin-top: 20px;
+  padding: 12px 25px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  background: #8e44ad; /* roxo vibrante */
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(142, 68, 173, 0.6);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.botao-voltar-inicio:hover {
+  background: #6c2f9b;
+  box-shadow: 0 6px 20px rgba(108, 47, 155, 0.8);
+}
+
+
+</style>
+  <div class="container">
+    <h2>Resumo do Pedido 💜</h2>
+
+    <div class="resumo-pedido">
+      <h3>Resumo do Pedido</h3>
+      <p><strong>Itens:</strong> <span id="itens"></span></p>
+      <p><strong>Total Produtos:</strong> R$ <span id="totalProdutos"></span></p>
+      <p><strong>Frete:</strong> R$ <span id="frete"></span></p>
+      <p><strong>Total a Pagar:</strong> R$ <span id="totalGeral"></span></p>
+      <p><strong>Observação:</strong> <span id="observacaoPedido">Nenhuma observação</span></p>
+    </div>
+
+    <div class="info-entrega">
+      <h3>Forma de Entrega</h3>
+      <p id="entrega"></p>
+    </div>
+
+    <div class="info-pagamento">
+      <h3>Forma de Pagamento</h3>
+      <p><strong>Tipo:</strong> <span id="tipoPagamento">Pagamento Online</span></p>
+      <p><strong>Método:</strong> <span id="formaPagamento">Pix</span></p>
+    </div>
+
+    <div class="info-cliente">
+      <h3>Dados do Cliente</h3>
+      <p><strong>Nome:</strong> <span id="nome"></span></p>
+      <p><strong>Telefone:</strong> <span id="celular"></span></p>
+
+      <div id="enderecoCliente">
+        <p><strong>CEP:</strong> <span id="cep"></span></p>
+        <p><strong>Cidade:</strong> <span id="cidade"></span></p>
+        <p><strong>Bairro:</strong> <span id="bairro"></span></p>
+        <p><strong>Rua:</strong> <span id="rua"></span></p>
+        <p><strong>Número:</strong> <span id="numero"></span></p>
+        <p><strong>Complemento:</strong> <span id="complemento"></span></p>
+        <p><strong>Referência:</strong> <span id="referencia"></span></p>
+      </div>
+
+      <div id="enderecoLoja" style="display: none;">
+        <p><strong>Endereço para Retirada:</strong></p>
+        <p>Rua Zumbi dos Palmares, 140</p>
+        <p>Bairro Bandeiras – Osasco – SP</p>
+        <p>CEP: 06160-201</p>
+      </div>
+    </div>
+
+    <button class="btn-confirmar" onclick="irParaPagamentoPix()">Ir para o pagamento</button>
+    <button class="voltar" onclick="window.history.back()">←</button>
+  </div>
+
+  <script>
+     // Garante que a forma de pagamento seja Pix
+  localStorage.setItem('formaPagamento', 'Pix');
+
+  const itens = JSON.parse(localStorage.getItem('itensCarrinho')) || [];
+  const totalProdutos = parseFloat(localStorage.getItem('valorPedido')) || 0;
+
+  const itensTexto = itens.map(item => `${item.quantidade}x ${item.nome}`).join(', ') || 'Nenhum item';
+  document.getElementById('itens').textContent = itensTexto;
+  document.getElementById('totalProdutos').textContent = totalProdutos.toFixed(2).replace('.', ',');
+
+    const cepCliente = localStorage.getItem('cep') || '';
+    const cepLoja = '06160201';
+
+    const entrega = localStorage.getItem('tipoEntrega');
+    const dataAgendamento = localStorage.getItem('agendamentoData');
+    const horaAgendamento = localStorage.getItem('agendamentoHora');
+
+    function calcularFrete(cepDestino) {
+      const cepNumCliente = parseInt(cepDestino.replace(/\D/g, ''));
+      const cepNumLoja = parseInt(cepLoja);
+      const diff = Math.abs(cepNumCliente - cepNumLoja);
+
+      if (diff <= 100) return 0;
+      else if (diff <= 300) return 0;
+      else if (diff <= 600) return 3;
+      else if (diff <= 1000) return 6;
+      else if (diff <= 1300) return 9;
+      else if (diff <= 1600) return 12;
+      else if (diff <= 1900) return 15;
+      else if (diff <= 2000) return 18;
+      else if (diff <= 2300) return 21;
+      else return 24;
+    }
+
+    let frete = 0;
+    if (entrega === 'Delivery' || entrega === 'Agendamento Delivery') {
+      frete = calcularFrete(cepCliente);
+      document.getElementById('frete').textContent = frete.toFixed(2).replace('.', ',');
+    } else {
+      document.getElementById('frete').textContent = '0,00';
+    }
+
+    const totalGeral = totalProdutos + frete;
+    document.getElementById('totalGeral').textContent = totalGeral.toFixed(2).replace('.', ',');
+
+    let entregaTexto = '';
+    if (entrega === 'Agendamento Delivery') {
+      entregaTexto = `Agendamento para entrega em ${dataAgendamento} às ${horaAgendamento}`;
+    } else if (entrega === 'Agendamento Retirada') {
+      entregaTexto = `Agendamento para retirada em ${dataAgendamento} às ${horaAgendamento}`;
+    } else if (entrega === 'Delivery') {
+      entregaTexto = 'Entrega Delivery';
+    } else if (entrega === 'Retirar no Balcão') {
+      entregaTexto = 'Retirada no Local';
+    } else {
+      entregaTexto = 'Não informado';
+    }
+    document.getElementById('entrega').textContent = entregaTexto;
+
+    // Preencher cliente
+    const get = (key) => localStorage.getItem(key) || 'Não informado';
+    document.getElementById('nome').textContent = get('nome');
+    document.getElementById('celular').textContent = get('telefone');
+    document.getElementById('numero').textContent = get('numero');
+
+    if (entrega === 'Agendamento Retirada' || entrega === 'Retirar no Balcão') {
+      document.getElementById('enderecoCliente').style.display = 'none';
+      document.getElementById('enderecoLoja').style.display = 'block';
+    } else {
+      document.getElementById('cep').textContent = get('cep');
+      document.getElementById('cidade').textContent = get('cidade');
+      document.getElementById('bairro').textContent = get('bairro');
+      document.getElementById('rua').textContent = get('rua');
+      document.getElementById('complemento').textContent = get('complemento');
+      document.getElementById('referencia').textContent = get('referencia');
+    }
+
+    // Pegar observação do pedido e preencher
+    document.getElementById('observacaoPedido').textContent =
+      localStorage.getItem('observacaoPedido') || 'Nenhuma observação';
+
+    function irParaPagamentoPix() {
+      const nome = localStorage.getItem('nome') || '';
+      const telefone = localStorage.getItem('telefone') || '';
+      const observacao = localStorage.getItem('observacaoPedido') || '';
+      const itens = JSON.parse(localStorage.getItem('itensCarrinho')) || [];
+      const entrega = localStorage.getItem('tipoEntrega') || '';
+      const formaPagamento = 'Pix'; // fixado aqui também para garantir
+
+      const endereco = `
+        CEP: ${localStorage.getItem('cep') || ''}
+        Cidade: ${localStorage.getItem('cidade') || ''}
+        Bairro: ${localStorage.getItem('bairro') || ''}
+        Rua: ${localStorage.getItem('rua') || ''}
+        Número: ${localStorage.getItem('numero') || ''}
+        Complemento: ${localStorage.getItem('complemento') || ''}
+        Referência: ${localStorage.getItem('referencia') || ''}
+      `.trim();
+
+      const valorPedido = parseFloat(localStorage.getItem('valorPedido')) || 0;
+      const valorFrete = parseFloat(localStorage.getItem('valorFrete')) || 0;
+      const total = `R$ ${(valorPedido + valorFrete).toFixed(2).replace('.', ',')}`;
+
+      const pedido = {
+        nome,
+        telefone,
+        observacao,
+        itens,
+        entrega,
+        formaPagamento,
+        endereco,
+        total,
+        data: new Date().toLocaleString()
+      };
+
+      const chave = `pedidos_${telefone}`;
+      const pedidosExistentes = JSON.parse(localStorage.getItem(chave)) || [];
+      pedidosExistentes.push(pedido);
+      localStorage.setItem(chave, JSON.stringify(pedidosExistentes));
+
+      window.location.href = 'pagamento-pix.html';
+    }
+  </script>
+
+</body>
+</html>
